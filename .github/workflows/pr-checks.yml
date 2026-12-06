@@ -1,11 +1,10 @@
 name: PR checks
 
-# Runs on pull requests, and docker-build.yml calls it before every deploy, so
-# a push to main reaches GHCR and Coolify only after the same checks.
+# Every tree is tested once (owner's rule RS261124-4): this run tests the merge
+# ref of the pull request, the tree main gets; the merge itself runs no tests.
 on:
   pull_request:
     branches: [main]
-  workflow_call:
 
 permissions:
   contents: read
