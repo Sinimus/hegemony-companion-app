@@ -1,4 +1,5 @@
-import { Mail, Github, ExternalLink } from 'lucide-react';
+import { Mail, ExternalLink } from 'lucide-react';
+import { GithubIcon } from '@/components/ui/github-icon';
 
 export function AppFooter() {
   return (
@@ -34,7 +35,7 @@ export function AppFooter() {
               className="flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
               title="View on GitHub"
             >
-              <Github className="w-4 h-4" aria-hidden="true" />
+              <GithubIcon className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">GitHub</span>
             </a>
             <a
