@@ -1,9 +1,10 @@
 # Only install versions published at least 3 days ago (minutes).
 minimumReleaseAge: 4320
 
-# Packages allowed to run install scripts; everything else is skipped.
-onlyBuiltDependencies:
-  - esbuild
+# Install scripts (pnpm 12 reads allowBuilds only; an unlisted package with a
+# script fails the install).
+allowBuilds:
+  esbuild: true
 minimumReleaseAgeExclude:
   # Renovate security update: pnpm@10.34.5
   - pnpm@10.34.5
