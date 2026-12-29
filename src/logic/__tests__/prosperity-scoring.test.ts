@@ -89,14 +89,19 @@ describe('Working Class Prosperity action VP (p. 16; scoring.ts JSDoc)', () => {
     });
   });
 
-  it('at level 10 the level does not rise; 10 base VP are still gained and the bonus is 0', () => {
-    // rules: scoring.ts calculateWorkingClassProsperityVp max-level branch "At Level 10 the VP are still gained... bonus is 0"
+  it('at level 10 the level does not rise; 10 base VP are still gained and Healthcare keeps its +2 bonus', () => {
+    // rules: rulebook p. 16, 24, 35: Prosperity cannot rise above 10, but Healthcare still gives +2 bonus VP
     expect(calculateWorkingClassProsperityVp(10, 'healthcare')).toEqual({
+      gainedVp: 12,
+      newLevel: 10,
+      bonusVp: 2,
+    });
+    expect(calculateWorkingClassProsperityVp(10, 'education')).toEqual({
       gainedVp: 10,
       newLevel: 10,
       bonusVp: 0,
     });
-    expect(calculateWorkingClassProsperityVp(10, 'education')).toEqual({
+    expect(calculateWorkingClassProsperityVp(10, 'luxury')).toEqual({
       gainedVp: 10,
       newLevel: 10,
       bonusVp: 0,
@@ -106,7 +111,7 @@ describe('Working Class Prosperity action VP (p. 16; scoring.ts JSDoc)', () => {
 
 describe('Middle Class Prosperity action VP (scoring.ts reuses WC rules)', () => {
   it('matches the Working Class table for every action and the top level', () => {
-    // rules: scoring.ts calculateMiddleClassProsperityVp JSDoc "MC has the same VP gains from actions (+2 for Healthcare)"
+    // rules: rulebook p. 16, 24, 35: MC uses the same VP gains as WC (+2 for Healthcare, also at Level 10)
     const cases: readonly (readonly [number, ProsperityAction, number, number, number])[] = [
       // currentLevel, action, gainedVp, newLevel, bonusVp
       [0, 'luxury', 1, 1, 0], // new level 1 = 1 VP
@@ -116,6 +121,8 @@ describe('Middle Class Prosperity action VP (scoring.ts reuses WC rules)', () =>
       [9, 'luxury', 10, 10, 0], // new level 10 = 10 VP
       [9, 'healthcare', 12, 10, 2], // new level 10 + 2 bonus
       [10, 'education', 10, 10, 0], // top level: level stays, 10 base VP, no bonus
+      [10, 'healthcare', 12, 10, 2], // top level with Healthcare: 10 base VP + 2 bonus
+      [10, 'luxury', 10, 10, 0], // top level with Luxury: 10 base VP, no bonus
     ];
     for (const [level, action, gainedVp, newLevel, bonusVp] of cases) {
       expect(calculateMiddleClassProsperityVp(level, action)).toEqual({

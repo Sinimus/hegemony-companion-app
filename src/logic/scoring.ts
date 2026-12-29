@@ -56,11 +56,12 @@ export const calculateWorkingClassProsperityVp = (
   currentLevel: number,
   action: ProsperityAction
 ): { gainedVp: number; newLevel: number; bonusVp: number } => {
-  // At Level 10 the VP are still gained, but the level does not rise.
+  // At Level 10 the level does not rise, but the VP equal to the level are still gained (p. 16, 24, 35).
   if (currentLevel >= PROSPERITY_LEVELS.length - 1) {
     const currentVp = getVpForNewProsperity(currentLevel);
-    // Returns the VP for the current level (VP = new value, which equals the old one), bonus is 0.
-    return { gainedVp: currentVp, newLevel: currentLevel, bonusVp: 0 };
+    // Healthcare keeps its +2 bonus VP at Level 10; Education and Luxury have no bonus (p. 16, 24, 35).
+    const bonusVp = action === 'healthcare' ? 2 : 0;
+    return { gainedVp: currentVp + bonusVp, newLevel: currentLevel, bonusVp };
   }
 
   const newLevel = currentLevel + 1;
@@ -84,7 +85,7 @@ export const calculateMiddleClassProsperityVp = (
   currentLevel: number,
   action: ProsperityAction
 ): { gainedVp: number; newLevel: number; bonusVp: number } => {
-  // MC shares the same VP gains from actions (+2 for Healthcare) as WC.
+  // MC shares the same VP gains from actions (+2 for Healthcare, also at Level 10) as WC.
   return calculateWorkingClassProsperityVp(currentLevel, action);
 };
 

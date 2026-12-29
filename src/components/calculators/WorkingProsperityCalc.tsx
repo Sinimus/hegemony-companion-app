@@ -44,7 +44,6 @@ export function WorkingProsperityCalc() {
             value={action}
             onChange={(e) => setAction(e.target.value as ProsperityAction)}
             className="w-full bg-neutral-950 border border-neutral-700 rounded p-2 text-white"
-            disabled={isMax}
           >
             {PROSPERITY_ACTIONS.map(a => (
               <option key={a.id} value={a.id} title={a.effect}>
@@ -62,7 +61,7 @@ export function WorkingProsperityCalc() {
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-neutral-400">Bonus VP (Healthcare)</span>
-          <span className="text-green-400 font-mono">+{isMax ? 0 : bonusVp}</span>
+          <span className="text-green-400 font-mono">+{bonusVp}</span>
         </div>
 
         <div className="flex justify-between text-lg font-bold pt-2 border-t border-neutral-800">
@@ -72,7 +71,7 @@ export function WorkingProsperityCalc() {
 
         {isMax && (
             <p className="text-xs text-red-500 text-center pt-2">
-                Maximum Prosperity reached (Level 10). VP gained = {getVpForNewProsperity(currentLevel)} (base VP rule still applies).
+                Maximum Prosperity reached (Level 10). The level stays; VP gained = {getVpForNewProsperity(currentLevel)} base VP{bonusVp > 0 ? ` (+${bonusVp} with Healthcare)` : ''}.
             </p>
         )}
       </div>
