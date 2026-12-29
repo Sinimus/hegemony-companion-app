@@ -16,6 +16,17 @@ describe('State: Score Legitimacy and Adjust Tracks (Scoring Phase, p. 28-29)', 
   it('moves each marker to half its value, rounded up: 6/4/5 -> 3/2/3', () => {
     expect([6, 4, 5].map(dropLegitimacy)).toEqual([3, 2, 3]);
   });
+
+  it('clamps Legitimacy values above 10 down to 10: 12/15/3 -> 13 VP', () => {
+    // rules: scoring.ts calculateStateLegitimacyVp JSDoc "Legitimacy level (0-10)" -> clamped 10/10/3, two lowest 3 + 10 = 13
+    expect(calculateStateLegitimacyVp(12, 15, 3)).toBe(13);
+  });
+
+  it('clamps Legitimacy values below 0 up to 0: -5/2/3 -> 2 VP and -5/-2/4 -> 0 VP', () => {
+    // rules: scoring.ts calculateStateLegitimacyVp JSDoc "Legitimacy level (0-10)" -> clamped 0/2/3, two lowest 0 + 2 = 2
+    expect(calculateStateLegitimacyVp(-5, 2, 3)).toBe(2);
+    expect(calculateStateLegitimacyVp(-5, -2, 4)).toBe(0);
+  });
 });
 
 describe('Middle Class Scoring Phase (p. 25)', () => {
