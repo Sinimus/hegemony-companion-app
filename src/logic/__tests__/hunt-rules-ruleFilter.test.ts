@@ -15,12 +15,13 @@ describe('hunt: rule texts and item visibility against the calculations', () => 
   // "Happens in Check IMF when the State holds more Loans than Fiscal Policy allows and cannot pay them off at 55 each."
   // Quoted rule: src/data/rules/policyChanges.ts:227
   // "The trigger is unchanged: in Check IMF the State holds more Loans than Fiscal Policy allows and cannot pay them off."
-  it.fails('IMF trigger items say more Loans than Fiscal Policy allows, contradicting the Loans limit in taxes.ts', () => {
+  it('IMF trigger items name the Loans limit of taxes.ts, not more Loans than Fiscal Policy allows', () => {
     const items = IMF_SECTIONS.flatMap((section) => section.items);
     for (const id of ['imf-trigger', 'cr-trigger']) {
       const item = items.find((entry) => entry.id === id);
       expect(item).toBeDefined();
       expect(item?.text ?? '').not.toContain('more Loans than');
+      expect(item?.text ?? '').toContain('at least as many Loans as Fiscal Policy tolerates (1 at C, 2 at A or B)');
     }
   });
 
