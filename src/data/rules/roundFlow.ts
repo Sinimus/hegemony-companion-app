@@ -201,8 +201,8 @@ export const ROUND_SECTIONS: readonly RuleSection[] = [
       },
       {
         id: 'prod-imf',
-        text: 'Check IMF: if the State has more Loans than Fiscal Policy allows, it may pay 55 per Loan; if it cannot, the IMF intervenes (Policies screen, IMF).',
-        source: { book: 'base', pages: '12' },
+        text: 'Check IMF: if the State has at least as many Loans as Fiscal Policy tolerates (1 at C, 2 at A or B), it may pay 55 per Loan; if it cannot, the IMF intervenes (Policies screen, IMF).',
+        source: { book: 'base', pages: '12, 30' },
       },
       {
         id: 'prod-cr-locks',
