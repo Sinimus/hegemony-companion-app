@@ -181,8 +181,8 @@ export const IMF_SECTIONS: readonly RuleSection[] = [
     items: [
       {
         id: 'imf-trigger',
-        text: 'Happens in Check IMF when the State holds more Loans than Fiscal Policy allows and cannot pay them off at 55 each.',
-        source: { book: 'base', pages: '12, 33' },
+        text: 'Happens in Check IMF when the State holds at least as many Loans as Fiscal Policy tolerates (1 at C, 2 at A or B) and cannot pay them off at 55 each.',
+        source: { book: 'base', pages: '12, 30, 33' },
       },
       {
         id: 'imf-bills',
@@ -224,7 +224,7 @@ export const IMF_SECTIONS: readonly RuleSection[] = [
     items: [
       {
         id: 'cr-trigger',
-        text: 'The trigger is unchanged: in Check IMF the State holds more Loans than Fiscal Policy allows and cannot pay them off. Follow the face-up Crisis Response card instead of the base steps, in its 5 parts.',
+        text: 'The trigger is unchanged: in Check IMF the State holds at least as many Loans as Fiscal Policy tolerates (1 at C, 2 at A or B) and cannot pay them off. Follow the face-up Crisis Response card instead of the base steps, in its 5 parts.',
         source: { book: 'cc', pages: '14' },
       },
       {
